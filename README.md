@@ -1,32 +1,135 @@
-# React + TypeScript + Vite
+# BreatheIQ
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A smart air-quality dashboard for monitoring and controlling a connected humidifier. Built with React, TypeScript, and Vite, with live device data over MQTT.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Landing page and authentication flow
+- Real-time dashboard with live air-quality feed
+- Device control panel for the humidifier
+- Analytics and historical data views
+- Settings management
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 19** + **TypeScript**
+- **Vite** — build tool and dev server
+- **React Router** — routing
+- **Zustand** — state management
+- **TanStack Query** — data fetching/caching
+- **MQTT.js** — live device communication
+- **Tailwind CSS** — styling
+- **Framer Motion** — animations
+- **Recharts** — charts
+- **Axios** — HTTP client
+- **Oxlint** — linting
 
-## Expanding the Oxlint configuration
+## Project Structure
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```
+BreatheIQ/
+├── public/
+│   └── _redirects              # SPA redirect rules (Netlify)
+├── src/
+│   ├── assets/                 # Static images/icons
+│   ├── components/
+│   │   ├── charts.tsx          # Chart components
+│   │   ├── humidifier.tsx      # Humidifier device UI
+│   │   ├── layout.tsx          # App shell / layout
+│   │   └── ui.tsx              # Shared UI primitives
+│   ├── data/
+│   │   └── mock.ts             # Mock data for development
+│   ├── hooks/
+│   │   └── useLiveFeed.ts      # Hook for live device data feed
+│   ├── lib/
+│   │   └── cn.ts               # Classname utility
+│   ├── pages/
+│   │   ├── LandingPage.tsx     # Public landing page
+│   │   ├── AuthPage.tsx        # Sign in / sign up
+│   │   ├── DashboardPage.tsx   # Main dashboard (/app)
+│   │   ├── ControlPage.tsx     # Device control (/app/control)
+│   │   ├── AnalyticsPage.tsx   # Analytics (/app/analytics)
+│   │   ├── HistoryPage.tsx     # Historical data (/app/history)
+│   │   └── SettingsPage.tsx    # Settings (/app/settings)
+│   ├── services/
+│   │   ├── api.ts              # REST API client
+│   │   └── mqtt.ts             # MQTT client for live device data
+│   ├── store/
+│   │   └── deviceStore.ts      # Zustand store for device state
+│   ├── utils/
+│   │   └── aqi.ts              # Air Quality Index calculations
+│   ├── types.ts                # Shared TypeScript types
+│   ├── App.tsx                 # Route definitions
+│   ├── main.tsx                # App entry point
+│   └── index.css               # Global styles / Tailwind
+├── index.html
+├── vite.config.ts
+├── tsconfig.json / tsconfig.app.json / tsconfig.node.json
+├── .oxlintrc.json               # Lint configuration
+└── package.json
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Routes
+
+| Path              | Page           |
+| ----------------- | -------------- |
+| `/`                | Landing page   |
+| `/auth`            | Authentication |
+| `/app`             | Dashboard      |
+| `/app/control`     | Device control |
+| `/app/analytics`   | Analytics      |
+| `/app/history`     | History        |
+| `/app/settings`    | Settings       |
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js (LTS recommended)
+- npm
+
+### Installation
+
+```bash
+npm install
+```
+
+### Development
+
+```bash
+npm run dev
+```
+
+### Build
+
+```bash
+npm run build
+```
+
+### Preview production build
+
+```bash
+npm run preview
+```
+
+### Lint
+
+```bash
+npm run lint
+```
+
+### Type check
+
+```bash
+npm run typecheck
+```
+
+## Scripts
+
+| Script      | Description                          |
+| ----------- | ------------------------------------ |
+| `dev`       | Start the Vite dev server            |
+| `build`     | Type-check and build for production  |
+| `preview`   | Preview the production build locally |
+| `lint`      | Run Oxlint on `src`                  |
+| `typecheck` | Run TypeScript type checking         |
